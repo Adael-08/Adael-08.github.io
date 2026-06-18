@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agua Pluvial y Residual</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      :root {
+        --white-color: #fff;
+        --dark-color: #252526;
+        --primary-color: #14303b;
+        --secundary-color: #269573;
+        --medium-gray-color: #ccc;
+
+        --font-size-s: 0.9rem;
+        --font-size-n: 1rem;
+        --font-size-m: 1.12rem;
+        --font-size-l: 1.5rem;
+        --font-size-xl: 2rem;
+        --font-size-xxl: 2.3rem;
+
+        --front-weight-normal: 400;
+        --front-weight-medium: 500;
+        --front-weight-semibold: 600;
+        --front-weight-bold: 700;
+
+        --border-radius-s: 8px;
+        --border-radius-m: 30px;
+        --border-radius-circle: 50%;
+
+        --site-max-width: 1300px;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      img {
+        width: 100%;
+      }
+
+      .section-content {
+        margin: 0 auto;
+        padding: 0 20px;
+        max-width: var(--site-max-width);
+      }
+
+      .section-title {
+        text-align: center;
+        padding: 60px 0 100px;
+        text-transform: uppercase;
+        font-size: var(--font-size-xl);
+      }
+
+      .section-title::after {
+        content: "";
+        width: 80px;
+        height: 5px;
+        display: block;
+        margin: 10px auto 0;
+        border-radius: var(--border-radius-s);
+        background: var(--secundary-color);
+      }
+
+      header {
+        position: fixed;
+        width: 100%;
+        z-index: 5;
+        background: var(--primary-color);
+      }
+
+      header .navbar {
+        display: flex;
+        padding: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .navbar .nav-logo .logo-text {
+        color: var(--white-color);
+        font-size: var(--font-size-l);
+        font-weight: var(--front-weight-semibold);
+      }
+
+      .navbar .nav-menu {
+        display: flex;
+        gap: 10px;
+      }
+
+      .navbar .nav-menu .nav-link {
+        padding: 10px 18px;
+        color: var(--white-color);
+        font-size: var(--font-size-m);
+        border-radius: var(--border-radius-m);
+        transition: 0.3s ease;
+      }
+
+      .navbar .nav-menu .nav-link:hover {
+        color: var(--primary-color);
+        background: var(--secundary-color);
+      }
+
+      .navbar :where(#menu-close-button, #menu-open-button) {
+        display: none;
+      }
+
+      .hero-section {
+        min-height: 100vh;
+        background: var(--primary-color);
+      }
+
+      .hero-section .section-content {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        color: var(--white-color);
+        justify-content: space-between;
+      }
+
+      .hero-section .hero-details .title {
+        font-size: var(--font-size-xxl);
+        color: var(--secundary-color);
+        font-family: "Miniver", sans-serif;
+      }
+
+      .hero-section .hero-details .subtitle {
+        margin-top: 8px;
+        max-width: 70%;
+        font-size: var(--font-size-xl);
+        font-weight: var(--front-weight-semibold);
+      }
+
+      .hero-section .hero-details .description {
+        max-width: 70%;
+        margin: 24px 0 40px;
+        font-size: var(--font-size-m);
+      }
+
+      .hero-section .hero-details .buttons {
+        display: flex;
+        gap: 23px;
+      }
+
+      .hero-section .hero-details .button {
+        padding: 10px 26px;
+        border: 2px solid transparent;
+        color: var(--primary-color);
+        border-radius: var(--border-radius-m);
+        background: var(--secundary-color);
+        font-weight: var(--medium-gray-color);
+        transition: 0.3s ease;
+      }
+
+      .hero-section .hero-details .button:hover,
+      .hero-section .hero-details .Colaboradores {
+        color: var(--white-color);
+        border-color: var(--white-color);
+        background: transparent;
+      }
+
+      .hero-section .hero-details .Colaboradores:hover {
+        color: var(--primary-color);
+        border-color: var(--secundary-color);
+        background: var(--secundary-color);
+      }
+
+      .hero-section .hero-image-container {
+        max-width: 500px;
+        margin-right: 30px;
+      }
+
+      .acerca-section {
+        padding: 120px 0;
+        background: var(--light-pink-color);
+      }
+
+      .acerca-section .section-content {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .acerca-section .acerca-image-wrapper .acerca-image {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: var(--border-radius-circle);
+      }
+
+      .acerca-section .acerca-details .section-title {
+        padding: 0;
+      }
+
+      .acerca-section .acerca-details {
+        max-width: 50%;
+      }
+
+      .acerca-section .acerca-details .text {
+        line-height: 30px;
+        margin: 50px 0 30px;
+        text-align: center;
+        font-size: var(--font-size-m);
+      }
+
+      .acerca-section .social-link-list {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+      }
+
+      .acerca-section .social-link-list .social-link {
+        color: var(--primary-color);
+        font-size: var(--font-size-l);
+        transition: 0.2s ease;
+      }
+
+      .acerca-section .social-link-list .social-link:hover {
+        color: var(--secundary-color);
+      }
+
+      .pluvial-section {
+        padding: 120px 0;
+        color: var(--white-color);
+        background: var(--dark-color);
+      }
+
+      .pluvial-section .section-content {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .pluvial-section .pluvial-image-wrapper .pluvial-image {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: var(--border-radius-circle);
+      }
+
+      .pluvial-section .pluvial-details .section-title {
+        padding: 0;
+      }
+
+      .pluvial-section .pluvial-details {
+        max-width: 50%;
+      }
+
+      .pluvial-section .pluvial-details .text {
+        line-height: 30px;
+        margin: 50px 0 30px;
+        text-align: center;
+        font-size: var(--font-size-m);
+      }
+
+      .residual-section {
+        padding: 120px 0;
+        background: var(--light-pink-color);
+      }
+
+      .residual-section .section-content {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .residual-section .residual-image-wrapper .residual-image {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: var(--border-radius-circle);
+      }
+
+      .residual-section .residual-details .section-title {
+        padding: 0;
+      }
+
+      .residual-section .residual-details {
+        max-width: 50%;
+      }
+
+      .residual-section .residual-details .text {
+        line-height: 30px;
+        margin: 50px 0 30px;
+        text-align: center;
+        font-size: var(--font-size-m);
+      }
+
+      .colaboradores-section {
+        padding: 50px 0 100px;
+        color: var(--white-color);
+        background: var(--dark-color);
+      }
+
+      .colaboradores-section .slider-wrapper {
+        overflow: hidden;
+        margin: 0 60px 50px;
+      }
+
+      .colaboradores-section .crayolitas {
+        display: flex;
+        padding: 35px;
+        text-align: center;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .colaboradores-section .crayolitas .user-image {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        margin-bottom: 50px;
+        border-radius: var(--border-radius-circle);
+      }
+
+      .colaboradores-section .crayolitas .name {
+        margin-bottom: 16px;
+        font-size: var(--font-size-m);
+      }
+
+      .colaboradores-section .crayolitas .feedback {
+        line-height: 25px;
+      }
+
+      .colaboradores-section .swiper-pagination-bullet {
+        width: 15px;
+        height: 15px;
+        opacity: 1;
+        background: var(--secundary-color);
+      }
+
+      .colaboradores-section .swiper-slide-button {
+        margin-top: -50px;
+        color: var(--secundary-color);
+        transition: 0.3s ease;
+      }
+
+      .colaboradores-section .swiper-slide-button:hover {
+        color: var(--primary-color);
+      }
+
+      .datos-section {
+        padding: 120px 0;
+        background: var(--white-color);
+      }
+
+      .datos-grid {
+        display: flex;
+        gap: 30px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .dato-card {
+        flex: 1;
+        min-width: 250px;
+        background: #f4f7f6;
+        padding: 40px 20px;
+        text-align: center;
+        border-radius: var(--border-radius-s);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .dato-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .dato-icon {
+        font-size: 3rem;
+        color: var(--secundary-color);
+        margin-bottom: 20px;
+      }
+
+      .dato-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        font-size: var(--font-size-m);
+      }
+
+      .dato-card p {
+        font-size: var(--font-size-s);
+        color: #555;
+        line-height: 22px;
+      }
+
+      .contacto-section {
+        padding: 120px 0;
+        background: var(--primary-color);
+        color: var(--white-color);
+      }
+
+      .contacto-container {
+        display: flex;
+        gap: 50px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .contacto-info {
+        max-width: 40%;
+      }
+
+      .contacto-info h3 {
+        font-size: var(--font-size-l);
+        color: var(--secundary-color);
+        margin-bottom: 20px;
+      }
+
+      .contacto-info p {
+        margin-bottom: 15px;
+        font-size: var(--font-size-m);
+      }
+
+      .contacto-info i {
+        color: var(--secundary-color);
+        margin-right: 10px;
+      }
+
+      .contacto-form {
+        max-width: 50%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 15px;
+        border-radius: var(--border-radius-s);
+        border: 1px solid var(--medium-gray-color);
+        font-size: var(--font-size-s);
+        outline: none;
+      }
+
+      .form-input:focus {
+        border-color: var(--secundary-color);
+      }
+
+      .button-submit {
+        padding: 12px 25px;
+        background: var(--secundary-color);
+        color: var(--primary-color);
+        font-weight: var(--front-weight-semibold);
+        border-radius: var(--border-radius-m);
+        transition: 0.3s ease;
+        align-self: flex-start;
+      }
+
+      .button-submit:hover {
+        background: transparent;
+        color: var(--white-color);
+        border: 2px solid var(--white-color);
+      }
+
+      @media screen and (max-width: 900px) {
+        .datos-grid {
+          flex-direction: column;
+        }
+        .contacto-container {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .contacto-info,
+        .contacto-form {
+          max-width: 100%;
+          width: 100%;
+        }
+      }
+
+      @media screen and (max-width: 900px) {
+        :root {
+          --font-size-m: 1rem;
+          --font-size-l: 1.3rem;
+          --font-size-xl: 1.5rem;
+          --font-size-xxl: 1.8rem;
+        }
+
+        body.show-mobile-menu header::before {
+          content: "";
+          position: fixed;
+          left: 0;
+          top: 0;
+          height: 100%;
+          width: 100%;
+          backdrop-filter: blur(5px);
+          background: rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar :where(#menu-close-button, #menu-open-button) {
+          display: block;
+          font-size: var(--font-size-l);
+        }
+
+        .navbar #menu-close-button {
+          position: absolute;
+          right: 30px;
+          top: 30px;
+        }
+
+        .navbar #menu-open-button {
+          color: var(--white-color);
+        }
+
+        .navbar .nav-menu {
+          display: block;
+          position: fixed;
+          left: -300px;
+          top: 0;
+          width: 300px;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-top: 100px;
+          background: var(--white-color);
+          transition: left 0.2s ease;
+        }
+
+        body.show-mobile-menu .navbar .nav-menu {
+          left: 0;
+        }
+
+        .navbar .nav-menu .nav-link {
+          color: var(--dark-color);
+          display: block;
+          margin-top: 17px;
+          font-size: var(--font-size-l);
+        }
+
+        .hero-section .section-content {
+          gap: 50px;
+          text-align: center;
+          padding: 30px 20px 20px;
+          flex-direction: column-reverse;
+          justify-content: center;
+        }
+
+        .hero-section .hero-details :is(.subtitle, .description),
+        .acerca-section .acerca-details {
+          max-width: 100%;
+        }
+
+        .hero-section .hero-details .buttons {
+          justify-content: center;
+        }
+
+        .hero-section .hero-image-container {
+          max-width: 270px;
+          margin-right: 0;
+        }
+
+        .acerca-section .section-content {
+          gap: 70px;
+          flex-direction: column;
+        }
+
+        .acerca-section .acerca-image-wrapper .acerca-image {
+          width: 100%;
+          height: 100%;
+          max-width: 250px;
+          aspect-ratio: 1;
+        }
+
+        .pluvial-section .section-content {
+          gap: 70px;
+          flex-direction: column;
+        }
+
+        .pluvial-section .pluvial-image-wrapper .pluvial-image {
+          width: 100%;
+          height: 100%;
+          max-width: 250px;
+          aspect-ratio: 1;
+        }
+
+        .residual-section .residual-content {
+          gap: 70px;
+          flex-direction: column;
+        }
+
+        .residual-section .residual-image-wrapper .residual-image {
+          width: 100%;
+          height: 100%;
+          max-width: 250px;
+          aspect-ratio: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+          <h2 class="logo-text">💧Aguas</h2>
+        </a>
+        <ul class="nav-menu">
+          <button id="menu-close-button" class="fas fa-times"></button>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#acerca" class="nav-link">Acerca De</a>
+          </li>
+          <li class="nav-item">
+            <a href="#residual" class="nav-link">Agua Residual</a>
+          </li>
+          <li class="nav-item">
+            <a href="#pluvial" class="nav-link">Agua Pluvial</a>
+          </li>
+          <li class="nav-item">
+            <a href="#colaboradores" class="nav-link">Colaboradores</a>
+          </li>
+          <li class="nav-item">
+            <a href="#datos-curiosos" class="nav-link">Datos Curiosos</a>
+          </li>
+         
+          </li>
+          <li class="nav-item">
+            <a href="#contacto" class="nav-link">Contacto</a>
+          </li>
+        </ul>
+
+        <button id="menu-open-button" class="fas fa-bars"></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="section-content">
+          <div class="hero-details">
+            <h2 class="title">Agua Pluvial y Residual</h2>
+            <h3 class="subtitle">
+              Conoce Mas Acerca Del Agua Residual y Pluvial
+            </h3>
+            <p class="description">
+              Esta página web proporciona información sobre las aguas pluviales
+              y residuales, explicando su origen, características, tratamiento e
+              importancia para el cuidado del medio ambiente. También presenta
+              soluciones para su manejo adecuado y la prevención de la
+              contaminación del agua.
+            </p>
+            <div class="buttons">
+              <a href="#" class="button información">+ INFO</a>
+              <a href="#" class="button Colaboradores">Colaboradores</a>
+            </div>
+          </div>
+          <div class="hero-image-container">
+            <img
+              src="https://static.vecteezy.com/system/resources/previews/014/604/668/non_2x/eco-water-logo-images-vector.jpg"
+              alt="Gota de agua"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="acerca" class="acerca-section">
+        <div class="section-content">
+          <div class="acerca-image-wrapper">
+            <img
+              src="https://media.ambito.com/p/f794110e7d7caf60b42616d0f1fb12ce/adjuntos/360/imagenes/041/966/0041966763/730x0/smart/vaso-de-aguajpg.jpg"
+              alt="acerca de"
+              class="acerca-image"
+            />
+          </div>
+          <div class="acerca-detailes">
+            <h2 class="section-title">Acerca de</h2>
+            <p class="text">
+              Bienvenido a este proyecto desarrollado por estudiantes del CBTA
+              No. 162, con el propósito de informar sobre la importancia de las
+              aguas pluviales y residuales. A través de esta página, buscamos
+              promover el cuidado del agua, la protección del medio ambiente y
+              el uso responsable de los recursos hídricos. Este trabajo refleja
+              nuestro compromiso con la educación, la sustentabilidad y el
+              bienestar de nuestra comunidad.
+            </p>
+            <div class="social-link-list">
+              <a href="#" class="social-link">
+                <i class="fa-brands fa-facebook"></i
+              ></a>
+              <a href="#" class="social-link">
+                <i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pluvial" class="pluvial-section">
+        <div class="section-content">
+          <div class="pluvial-image-wrapper">
+            <img
+              src="https://teamb.com.mx/wp-content/uploads/2022/01/aguas-pluviales.png"
+              alt="Pluvial"
+              class="pluvial-image"
+            />
+          </div>
+          <div class="pluvial-detailes">
+            <h2 class="section-title">Agua Pluvial</h2>
+            <p class="text">
+              El agua pluvial es el agua que proviene de la lluvia y se
+              recolecta en superficies como techos, calles y terrenos. Puede
+              aprovecharse para el riego de áreas verdes, la limpieza y otras
+              actividades no potables. Su captación y uso adecuado ayudan a
+              reducir el desperdicio de agua y a disminuir el riesgo de
+              inundaciones.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="residual" class="residual-section">
+        <div class="section-content">
+          <div class="residual-image-wrapper">
+            <img
+              src="https://escobarsl.com/wp-content/uploads/2015/10/alcantarilla.jpg"
+              alt="Residual"
+              class="residual-image"
+            />
+          </div>
+          <div class="residual-detailes">
+            <h2 class="section-title">Agua Residual</h2>
+            <p class="text">
+              El agua residual es aquella que ha sido utilizada en actividades
+              domésticas, industriales o comerciales y que contiene sustancias
+              que alteran su calidad. Antes de ser devuelta al medio ambiente,
+              debe recibir un tratamiento adecuado para eliminar contaminantes y
+              evitar daños a la salud y a los ecosistemas. Su tratamiento
+              permite reutilizar parte del agua y contribuir al cuidado de los
+              recursos hídricos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="colaboradores" class="colaboradores-section">
+        <h2 class="section-title">Colaboradores</h2>
+        <div class="section-content">
+          <div class="slider-container swiper">
+            <ul class="swiper-wrapper">
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Jairo+Said&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Jairo Said Hernandez Lira</h3>
+                <i class="feedback"
+                  >Me agradó participar en este proyecto del CBTA 162 porque
+                  aprendí más sobre el cuidado del agua y la importancia de
+                  darle un buen uso para proteger el medio ambiente.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Juan+Francisco&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Juan Francisco Hernandez Espinosa</h3>
+                <i class="feedback"
+                  >Este proyecto me gustó porque me permitió investigar temas
+                  que no conocía a fondo y comprender mejor cómo afectan las
+                  aguas residuales a nuestra comunidad.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Uriel+Curiel&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Uriel Curiel Morales</h3>
+                <i class="feedback"
+                  >Participar en esta actividad fue una buena experiencia, ya
+                  que trabajé en equipo con mis compañeros y aprendí sobre la
+                  captación de agua pluvial.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Rodrigo+Isaac&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Rodrigo Isaac Fernandez Najera</h3>
+                <i class="feedback"
+                  >Me agradó formar parte de este proyecto porque adquirí
+                  conocimientos útiles que puedo aplicar en mi vida diaria para
+                  cuidar el agua.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Miguel+Angel&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Miguel Angel Guzman Morales</h3>
+                <i class="feedback"
+                  >Gracias a este trabajo comprendí la importancia de tratar
+                  adecuadamente las aguas residuales para evitar la
+                  contaminación de ríos y suelos.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Edrick+Tenopala&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Edrick Tenopala Zavala</h3>
+                <i class="feedback"
+                  >Considero que este proyecto fue interesante porque nos ayudó
+                  a crear conciencia sobre el aprovechamiento responsable de los
+                  recursos hídricos.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Edwin+Tenopala&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Edwin Tenopala Zavala</h3>
+                <i class="feedback"
+                  >Lo que más me gustó fue aprender cómo el agua de lluvia puede
+                  aprovecharse en diferentes actividades y contribuir al ahorro
+                  de agua potable.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Eden+Jesus&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Eden Jesus Hernandez Zavala</h3>
+                <i class="feedback"
+                  >Participar en este proyecto del CBTA 162 me permitió
+                  desarrollar habilidades de investigación y conocer más sobre
+                  temas ambientales.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://ui-avatars.com/api/?name=Adael+Castro&background=random&size=180"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Adael Castro Brindis</h3>
+                <i class="feedback"
+                  >Me siento satisfecho de haber colaborado en este proyecto
+                  porque contribuye a informar a otras personas sobre la
+                  importancia del cuidado y manejo del agua.</i
+                >
+              </li>
+
+              <li class="crayolitas swiper-slide">
+                <img
+                  src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=180&q=80"
+                  alt="user"
+                  class="user-image"
+                />
+                <h3 class="name">Los Crayolitas</h3>
+                <i class="feedback"
+                  >Nos agradó participar en este proyecto del CBTA 162 porque
+                  aprendimos sobre la importancia del cuidado y manejo adecuado
+                  de las aguas pluviales y residuales. Además, fortalecimos
+                  nuestro trabajo en equipo y adquirimos conocimientos que nos
+                  ayudarán a contribuir al cuidado del medio ambiente.</i
+                >
+              </li>
+            </ul>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-slide-button swiper-button-prev"></div>
+            <div class="swiper-slide-button swiper-button-next"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="datos-curiosos" class="datos-section">
+        <h2 class="section-title">Datos Curiosos</h2>
+        <div class="section-content datos-grid">
+          <div class="dato-card">
+            <i class="fas fa-cloud-showers-heavy dato-icon"></i>
+            <h3>¿Agua pura?</h3>
+            <p>
+              El agua de lluvia no es completamente pura; al caer, absorbe gases
+              y partículas suspendidas en la atmósfera.
+            </p>
+          </div>
+          <div class="dato-card">
+            <i class="fas fa-toilet-paper dato-icon"></i>
+            <h3>Consumo en casa</h3>
+            <p>
+              Una persona promedio gasta cerca de 150 litros de agua al día, de
+              los cuales la mayoría termina como agua residual en el drenaje.
+            </p>
+          </div>
+          <div class="dato-card">
+            <i class="fas fa-recycle dato-icon"></i>
+            <h3>Segunda vida</h3>
+            <p>
+              El agua residual tratada adecuadamente puede utilizarse en la
+              agricultura, procesos industriales e incluso para recargar
+              acuíferos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+<div style="display: flex; justify-content: center; align-items: center; margin: 40px 0; padding: 0 20px;">
+  <div style="width: 100%; max-width: 560px; background-color: #f4f7f6; padding: 30px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border-left: 5px solid #269573;">
+    <i class="fab fa-youtube" style="font-size: 3.5rem; color: #ff0000; margin-bottom: 15px; display: block;"></i>
+    <h3 style="color: #14303b; margin-bottom: 10px; font-size: 1.2rem;">Video: ¿Cómo la industrialización contamina el agua?</h3>
+    <p style="color: #555; font-size: 0.9rem; margin-bottom: 20px; line-height: 22px;">
+      El reproductor externo está protegido. Haz clic en el botón de abajo para ver el video educativo directamente en YouTube.
+    </p>
+    <a href="https://www.youtube.com/watch?v=sCeeFkUxIUE" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 25px; background-color: #269573; color: #fff; font-weight: 600; text-decoration: none; border-radius: 30px; transition: 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <i class="fas fa-play" style="margin-right: 8px;"></i> Ver Video en YouTube
+    </a>
+  </div>
+</div>
+<section id="linea-tiempo" class="linea-tiempo" style="padding: 120px 0; background-color: #f4f7f6;">
+  <div style="margin: 0 auto; padding: 0 20px; max-width: 1300px;">
+    
+    <h2 style="text-align: center; text-transform: uppercase; font-size: 2rem; margin-bottom: 50px;">
+      Línea del Tiempo: Industrialización y Contaminación del Agua
+    </h2>
+
+    <table border="0" cellpadding="15" cellspacing="0" width="100%" style="border-collapse: collapse; font-family: sans-serif;">
+      
+      <tr style="border-bottom: 2px solid #269573;">
+        <td width="20%" valign="top" style="padding: 20px; text-align: center;">
+          <strong style="font-size: 1.5rem; color: #14303b; display: block;">1760s</strong>
+          <span style="color: #269573; font-weight: bold;">Revolución Industrial</span>
+        </td>
+        <td width="80%" valign="top" style="padding: 20px; line-height: 1.6; color: #333;">
+          <h3 style="margin: 0 0 10px 0; color: #14303b;">El Nacimiento de las Fábricas</h3>
+          <p style="margin: 0;">Con la invención de la máquina de vapor, las primeras industrias textiles y siderúrgicas se asientan cerca de los ríos. El agua empieza a usarse masivamente para enfriar maquinaria y como vertedero natural de desechos de carbón y metales pesados sin ningún tipo de control.</p>
+        </td>
+      </tr>
+
+      <tr style="border-bottom: 2px solid #269573;">
+        <td width="20%" valign="top" style="padding: 20px; text-align: center;">
+          <strong style="font-size: 1.5rem; color: #14303b; display: block;">1850s</strong>
+          <span style="color: #269573; font-weight: bold;">Urbanización Masiva</span>
+        </td>
+        <td width="80%" valign="top" style="padding: 20px; line-height: 1.6; color: #333;">
+          <h3 style="margin: 0 0 10px 0; color: #14303b;">El "Gran Hedor" y Epidemias</h3>
+          <p style="margin: 0;">El crecimiento descontrolado de las ciudades industriales satura los ríos con aguas residuales domésticas y fabriles. Eventos como el <em>"Great Stink"</em> (Gran Hedor) de 1858 en Londres demuestran cómo el río Támesis colapsó biológicamente, desatando brotes masivos de cólera.</p>
+        </td>
+      </tr>
+
+      <tr style="border-bottom: 2px solid #269573;">
+        <td width="20%" valign="top" style="padding: 20px; text-align: center;">
+          <strong style="font-size: 1.5rem; color: #14303b; display: block;">1950s</strong>
+          <span style="color: #269573; font-weight: bold;">Boom Químico</span>
+        </td>
+        <td width="80%" valign="top" style="padding: 20px; line-height: 1.6; color: #333;">
+          <h3 style="margin: 0 0 10px 0; color: #14303b;">Plásticos y Pesticidas Sintéticos</h3>
+          <p style="margin: 0;">Tras la Segunda Guerra Mundial, la industria química explota. Se introducen los plásticos, detergentes fosfatados y pesticidas como el DDT. La escorrentía agrícola e industrial lleva estos compuestos no biodegradables a los lagos, provocando la eutrofización (falta de oxígeno que mata la vida acuática).</p>
+        </td>
+      </tr>
+
+      <tr style="border-bottom: 2px solid #269573;">
+        <td width="20%" valign="top" style="padding: 20px; text-align: center;">
+          <strong style="font-size: 1.5rem; color: #14303b; display: block;">1970s</strong>
+          <span style="color: #269573; font-weight: bold;">Primeras Leyes</span>
+        </td>
+        <td width="80%" valign="top" style="padding: 20px; line-height: 1.6; color: #333;">
+          <h3 style="margin: 0 0 10px 0; color: #14303b;">Desastres Visibles y Conciencia</h3>
+          <p style="margin: 0;">Ríos como el Cuyahoga en EE.UU. llegan a incendiarse debido a la acumulación de contaminantes petroleros e industriales en su superficie. Esto fuerza el nacimiento de las primeras legislaciones ambientales estrictas y plantas de tratamiento de aguas residuales a gran escala.</p>
+        </td>
+      </tr>
+
+      <tr>
+        <td width="20%" valign="top" style="padding: 20px; text-align: center;">
+          <strong style="font-size: 1.5rem; color: #14303b; display: block;">Actualidad</strong>
+          <span style="color: #269573; font-weight: bold;">Era Tecnológica</span>
+        </td>
+        <td width="80%" valign="top" style="padding: 20px; line-height: 1.6; color: #333;">
+          <h3 style="margin: 0 0 10px 0; color: #14303b;">Microplásticos y Contaminantes Emergentes</h3>
+          <p style="margin: 0;">La industrialización moderna enfrenta la amenaza invisible de los microplásticos, metales pesados procedentes de la manufactura tecnológica (baterías, circuitos) y residuos farmacéuticos. Estos elementos resisten las plantas de tratamiento convencionales e ingresan directamente en nuestra cadena alimenticia a través del agua pluvial y residual.</p>
+        </td>
+      </tr>
+
+    </table>
+
+  </div>
+</section>
+      <section id="contacto" class="contacto-section">
+        <h2 class="section-title">Contacto</h2>
+        <div class="section-content contacto-container">
+          <div class="contacto-info">
+            <h3>CBTA No. 162</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Francisco I. Madero,
+              Tlaxcala, México.
+            </p>
+            <p><i class="fa-brands fa-facebook"></i> @Cbta 162</p>
+            <p><i class="fas fa-users"></i> Proyecto Escolar - Ofimática</p>
+          </div>
+          <form
+            class="contacto-form"
+            onsubmit="
+              event.preventDefault();
+              alert('¡Mensaje enviado con éxito!');
+            "
+          >
+            <input
+              type="text"
+              placeholder="Tu Nombre"
+              required
+              class="form-input"
+            />
+            <input
+              type="email"
+              placeholder="Tu Correo Electrónico"
+              required
+              class="form-input"
+            />
+            <textarea
+              placeholder="Escribe tu mensaje aquí..."
+              rows="5"
+              required
+              class="form-input"
+            ></textarea>
+            <button type="submit" class="button-submit">Enviar Mensaje</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    
+    <script>
+      const menuOpenButton = document.querySelector("#menu-open-button");
+      const menuCloseButton = document.querySelector("#menu-close-button");
+      const navLinks = document.querySelectorAll(".nav-menu .nav-link"); 
+
+      menuOpenButton.addEventListener("click", () => {
+          document.body.classList.toggle("show-mobile-menu");
+      });
+
+      menuCloseButton.addEventListener("click", () => menuOpenButton.click());
+
+      navLinks.forEach(link => {
+          link.addEventListener("click", () => {
+              document.body.classList.remove("show-mobile-menu");
+          });
+      });
+
+      const swiper = new Swiper('.slider-container', {
+        loop: true,
+        grabCursor: true,
+        spaceBetween: 25, 
+        
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+          dynamicBullets: true,
+        },
+
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+
+        breakpoints: {
+          0: {
+              slidesPerView: 1
+          },
+          768: {
+              slidesPerView: 2
+          },
+          1024: {
+              slidesPerView: 3
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
